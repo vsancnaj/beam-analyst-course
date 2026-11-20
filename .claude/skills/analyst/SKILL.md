@@ -19,12 +19,12 @@ Every step below follows these rules.
 4. **Cite the table, the filter and the code.** Every number in a brief traces to `analysis.py` and a result table in the run folder.
 5. **Parts sum to totals and joins do not fan out.** The checks in `helpers/checks.py` run in code, not in prose.
 6. **Say what was not checked.** Open periods, unmatured trials and untested assumptions are part of the answer.
-7. **Read the knowledge folder before writing code, and write back what you learn.** Read `knowledge/beam/` (table notes, `quirks.md`, `corrections.md`) first; when the user corrects you, append the correction to `corrections.md` as one dated line and continue.
+7. **Read the knowledge folder before writing code, and write back what you learn.** Read `knowledge/beam/` (the `<table>.yml` definitions, `quirks.md`, `corrections.md`) first; when the user corrects you, append the correction to `corrections.md` as one dated line and continue.
 
 ## The steps
 
 1. Run the `frame` skill with the question above: read `.claude/skills/frame/SKILL.md` and follow it. Note the run folder it created.
-2. For each table named under "Tables likely involved" in the frame note that has no `knowledge/beam/<table>.md`, run the `profile` skill on it (`.claude/skills/profile/SKILL.md`).
+2. For each table named under "Tables likely involved" in the frame note that has neither a `knowledge/beam/<table>.yml` nor a `knowledge/beam/<table>.md` note (CSV-only tables), run the `profile` skill on it (`.claude/skills/profile/SKILL.md`).
 3. Run the `analyse` skill on the run folder (`.claude/skills/analyse/SKILL.md`).
 4. Run the `validate` skill on the run folder (`.claude/skills/validate/SKILL.md`). If its verdict is **Fix first**, fix `analysis.py` according to the findings, rerun it, and run `validate` again. At most two rounds. If it is still **Fix first**, stop and report the findings; do not write a brief. If its verdict is **Think on it**, apply any finding that is a small change to `analysis.py` (a filter, a baseline, a label) and rerun the script once, and carry every remaining finding into the brief's Checks section as not verified; do not run `validate` again.
 5. Run the `deliver` skill on the run folder (`.claude/skills/deliver/SKILL.md`).

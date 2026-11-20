@@ -51,8 +51,8 @@ The `course-db` MCP server is Beam's Postgres database. It sits beside the CSVs;
 
 ## Act 2: Load the context
 
-1. Read `knowledge/beam/<table>.yml` (the definitions) and `knowledge/beam/<table>.md` for each table involved, then `knowledge/beam/quirks.md` and `knowledge/beam/corrections.md`.
-2. If a table involved has no note, run the profile skill on it first: read `.claude/skills/profile/SKILL.md` and follow it, then come back here.
+1. Read `knowledge/beam/<table>.yml` (the definitions) for each table involved, then `knowledge/beam/quirks.md` and `knowledge/beam/corrections.md`. A table that exists only as a CSV may have a `knowledge/beam/<table>.md` note instead; read it in that case.
+2. If a table involved has neither a `.yml` nor a note, run the profile skill on it first: read `.claude/skills/profile/SKILL.md` and follow it, then come back here.
 3. Say in one line which quirks apply to this question, and which corrections, if any.
 
 ## Act 3: Plan

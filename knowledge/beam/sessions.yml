@@ -16,7 +16,7 @@ fields:
 
   - name: session_date
     type: timestamp
-    description: Date the session happened. The time part is always 00:00:00, so treat it as a date. Sessions in the data run from 2022-01-12 to 2026-09-26. The 273 sessions after the analysis date of 2026-09-24 are left out of any question that depends on today.
+    description: Date the session happened. The time part is always 00:00:00, so treat it as a date, and sessions cannot be ordered within a day. Sessions in the data run from 2022-01-12 to 2026-09-26. The 273 sessions after the analysis date of 2026-09-24 are left out of any question that depends on today.
     role: dimension
 
   - name: duration_minutes

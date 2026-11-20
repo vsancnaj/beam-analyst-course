@@ -18,7 +18,7 @@ Get the business question, the decision behind it and the audience into one note
 2. **Gate:** if no decision is named, ask the user and stop. Do not continue without one. Never reconstruct a decision yourself. Ask the same way if what would change the decision is missing.
 3. **Pin down vague words.** Find any word in the question that could reasonably mean more than one thing (for example retention, churn, cost, active, at-risk). For each one, ask the user with AskUserQuestion, offering 2 or 3 meanings with the one you recommend first. Never pick a meaning yourself. If every word is already clear, ask nothing.
 4. Create the run folder `outputs/<date>_<slug>/`. The date is today's date as defined in `AGENTS.md` (the data's end date, not the real date). The slug is 2 to 4 words in kebab-case describing the question.
-5. Read what exists: list the files in `data/` and read the notes in `knowledge/beam/`. Use file names and notes only. Never print raw rows.
+5. Read what exists: list the files in `data/` and read the `<table>.yml` definitions and `quirks.md` in `knowledge/beam/`. Use file names and those files only. Never print raw rows.
 6. Write `frame.md` in the run folder with the sections below.
 7. Finish with the run folder path and the one-sentence question. Nothing else.
 

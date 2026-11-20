@@ -25,7 +25,7 @@ I am not part of the fictional company, so I could not confirm what the data mea
 > [!NOTE]
 > **Is the Jul 2026 start spike a quirk?** 491 monthly starts in Jul and 323 in Aug 2026, against about 200 in a normal month. Holding the tenure mix fixed still gives +3.91 points, so the spike does not explain the rise. **Answer (Andres Vourakis):** July is a data quirk, not a promotion, so those cohorts need no special treatment. August is real: it is the free trial launch. Added to `quirks.md`.
 
-- **Who confirms a quirk?** `profile` asks before writing to `quirks.md`. With no user present it writes its guess in the table note instead. **Answer (Adel Hassen):** that is the right safe default. Quirks often come from outside the data (a policy change, a promo), so a person with business knowledge confirms them. The full loop: the analyst finds a quirk, writes it in the table note, a data scientist and a business expert confirm it, then it goes into `quirks.md`.
+- **Who confirms a quirk?** `profile` asks before writing to `quirks.md`. With no user present it writes its guess in the table note instead. **Answer (Adel Hassen):** that is the right safe default. Quirks often come from outside the data (a policy change, a promo), so a person with business knowledge confirms them. The full loop: the analyst finds a quirk, writes it in the table note, a data scientist and a business expert confirm it, then it goes into `quirks.md`. **Update (2026-11-20):** table notes are gone; the `.yml` files are the only home for definitions. An unconfirmed quirk now stays in Profile's verdict until a person confirms it.
 - **Is the annual plan a fair control group?** It supports the price as the cause but cannot prove it. **Answer (Adel Hassen):** an okay comparison, not apples to apples, since annual subscribers are likely more committed. Another monthly group would be a better control, because it shares the same billing schedule and renewal timing.
 
 ### What changed this week (2026-11-12 to 2026-11-16)
@@ -118,7 +118,7 @@ There is no framework and no Python program controlling the model. The agent is 
 - **An entry-point skill:** `.claude/skills/analyst/SKILL.md` lists the five steps in order, and `/analyst <question>` runs them.
 - **Routing lines:** a few lines in `AGENTS.md` say which skill handles which kind of request. A business question runs the full chain, a file to check goes to Validate, and finished results go to Deliver.
 - **One skill per step:** each step is its own skill under `.claude/skills/`.
-- **A knowledge folder:** `knowledge/beam/` holds one note per table (Profile writes these), a file of known quirks, and a corrections file the agent reads before every run and adds to when you correct it.
+- **A knowledge folder:** `knowledge/beam/` holds one `.yml` per table (the semantic layer, the only home for definitions; Profile proposes changes to it and applies them on a yes), a file of known quirks, and a corrections file the agent reads before every run and adds to when you correct it.
 - **Helpers:** small Python modules in `helpers/`. Claude writes the analysis script, and the arithmetic runs in code, never in the model's head.
 - **One output folder per question:** the brief, the charts and the script that produced the numbers, so anyone can rerun it.
 

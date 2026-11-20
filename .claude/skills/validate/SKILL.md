@@ -13,7 +13,7 @@ You review. You never edit `analysis.py`. If it needs changing, the verdict says
 ## Steps
 
 1. Find the run folder. Use the argument if given. Otherwise use the newest folder under `outputs/` that holds an `analysis.py`.
-2. Read `frame.md` (question, decision, audience), `analysis.py`, the result tables in `data/` and the charts in `charts/`. Read `knowledge/beam/` for the table notes, `quirks.md` and `corrections.md`.
+2. Read `frame.md` (question, decision, audience), `analysis.py`, the result tables in `data/` and the charts in `charts/`. Read `knowledge/beam/` for the `<table>.yml` definitions, `quirks.md` and `corrections.md`.
    If a `review.md` from an earlier round already exists, this is a repeat review. Do not trust its findings: review the current script with fresh eyes, as if you had never seen it. Then check each earlier finding against the current script and note whether it is now resolved.
 3. Run the mechanics checks, then the reasoning checks below.
 4. Write `review.md` in the run folder.
